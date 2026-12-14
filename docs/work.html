@@ -4,52 +4,56 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About | phantom.moe</title>
-  <meta name="description" content="Software engineer at KNAPP on the warehouse-control platform for a Walmart fulfillment center. Before that, dental-lab automation. UC Davis computer science.">
-  <meta content="About Phantom Tools" property="og:title">
-  <meta content="Production software, diagnostic tools, data pipelines and automation." property="og:description">
+  <meta name="description" content="Production engineering at KNAPP, cross-functional monitoring, incident leadership and workflow automation at Foothill Dental Ceramics.">
+  <meta content="About" property="og:title">
+  <meta content="Production engineering at KNAPP, cross-functional monitoring, incident leadership and workflow automation at Foothill Dental Ceramics." property="og:description">
   <meta content="https://phantom.moe/work.html" property="og:url">
-  <meta content="https://phantom.moe/assets/task-dashboard-preview.png" property="og:image">
+  <meta content="https://phantom.moe/assets/fulfillment.png" property="og:image">
   <link rel="canonical" href="https://phantom.moe/work.html">
-  <link rel="stylesheet" href="./portfolio.css?v=20261029b">
+  <link rel="stylesheet" href="./portfolio.css?v=20261214c">
   <link rel="icon" href="./assets/elysigicon.png" type="image/png">
+  <link rel="preload" href="./assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script defer src="./portfolio.js?v=20261214c"></script>
 </head>
 <body>
-
-<header class="bar">
-  <a class="home" href="./index.html">Noel Lee</a>
-  <nav>
+<a class="skip" href="#main">Skip to content</a><header class="bar">
+  <a class="home" href="./index.html"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M1 27 13 6h8L9 27zm12 0L25 6h8L21 27z" fill="#171b1d"/><path d="M25 27l5-9 5 9z" fill="#f45116"/></svg>Noel Lee</a>
+  <button type="button" class="menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation" aria-label="Primary">
     <a href="./index.html#work">Work</a>
     <a href="./index.html#projects">Projects</a>
-    <a href="./work.html">About</a>
-    <a href="https://github.com/Glendios" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://www.linkedin.com/in/noelee/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="./work.html" aria-current="page">About</a>
+    <a href="https://github.com/Glendios" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+    <a href="https://www.linkedin.com/in/noelee/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
   </nav>
 </header>
 
-<main>
-  <article class="page">
-    <h1>About</h1>
-    <p class="lede">I'm a software engineer at KNAPP, working on the warehouse-control platform for a Walmart e-commerce fulfillment center. Most of my code is Python and SQL. I studied computer science at UC Davis, and I speak English, Korean and Japanese.</p>
+<main id="main">
+<article class="page">
+  <a class="back" href="./index.html#work">← Experience</a>
+  <h1>About me<span>.</span></h1>
+  <p class="lede">I’m a software engineer at KNAPP. I work on the software that coordinates inventory, conveyors and picking stations at an automated Walmart e-commerce fulfillment center.</p>
+  <p>I studied computer science at UC Davis and speak English, Korean and Japanese.</p>
+  <h2 id="knapp">KNAPP</h2>
+  <p class="stack">Software Engineer · 2026 — Present</p>
+  <p>I joined for the launch of a fulfillment center that now processes millions of orders each month. I ship changes to its C++ and Oracle platform on Linux. I run releases through Azure DevOps, from branch merges and builds to database migrations and production verification.</p>
+  <h3>One view across operations</h3>
+  <p>Station status was spread across application traces, database records and equipment signals. I built a live operations viewer that brings them together. Every team at the facility uses it, including Walmart management.</p>
+  <p>Opening another viewer could have meant another set of queries against production. I designed a shared collector so each viewer reads the same snapshot. The collector tracks its position in the logs and pauses when nobody is watching.</p>
+  <h3>Production diagnostics</h3>
+  <p>My entire team uses a diagnostic tool I built to trace order failures across application logs and Oracle records. Investigations that took 15–20 minutes now take 1–2.</p>
+  <p>I traced a recurring inventory reservation problem to the way a host integration handled multi-part orders. I documented a reproducible case, worked with platform developers on the fix and verified the release in production.</p>
+  <h3>Incident leadership</h3>
+  <p>I lead critical incident calls with Walmart executives. I identify which part of the system is failing, direct the response across engineering teams and verify recovery before closing the incident.</p>
+  <h2>Foothill Dental Ceramics</h2>
+  <p class="stack">Technical Analyst · Software Automation · 2022 — 2026</p>
+  <p>As the sole developer at a lab processing hundreds of cases a month, I automated intake from paper work orders and dental portals. I kept staff review in the workflow because a misread shade or due date could mean remaking a crown.</p>
+  <a class="textlink" href="./dental-lab-automation.html">Case intake design ↗</a>
+</article>
 
-    <h2 id="knapp">KNAPP</h2>
-    <p class="when">2026 – now, Stockton, CA</p>
-    <p>KNAPP supplies the shuttle storage, goods-to-person picking and conveyor systems at a Walmart fulfillment center that runs around the clock and handles millions of orders a month. I joined for the site's go-live and stayed through stabilization.</p>
-    <p>I work with KNAPP's software engineers on the platform, which is C++, Oracle PL/SQL and Linux. I test new features, triage bugs in Azure DevOps, and check fixes against the live system. I also run the production releases: branch merges, builds, database migrations and the checks after deploy.</p>
-    <p>The Python and Bash tools the site team uses every day are mine to build and maintain. They cover live monitoring, log processing, equipment status, inventory reports and order investigation. The order tool is how I found a host-integration defect that left about 12 multi-part orders a day stuck holding inventory. I worked with the core developers on the fix.</p>
-    <p>When an incident is serious enough to escalate, which happens 2–3 times a day, I'm the technical contact for Walmart's site leadership. I bring in whichever team owns the problem: software, controls, mechanical or database.</p>
-
-    <h2>Foothill Dental Ceramics</h2>
-    <p class="when">2022 – 2026, Cupertino, CA</p>
-    <p>I was the lab's technical analyst. I built and maintained its <a href="./dental-lab-automation.html">case-intake automation</a> and looked after the staff's workstations and software. The intake requires a person to approve every case before it reaches Access, because an OCR mistake in a shade or due date means remaking a crown.</p>
-
-    <h2>Tools</h2>
-    <p>Python, SQL and PL/SQL, Bash, C++ for production debugging, TypeScript and React, Linux, Azure DevOps, Playwright, MCP and LLM APIs.</p>
-  </article>
 </main>
-
 <footer>
   <span>English, Korean, Japanese</span>
-  <nav>
+  <nav aria-label="Footer">
     <a href="./privacy.html">Privacy</a>
     <a href="./terms.html">Terms</a>
     <a href="https://github.com/Glendios" target="_blank" rel="noopener">GitHub</a>

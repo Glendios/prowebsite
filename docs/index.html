@@ -3,249 +3,82 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Software Engineer Portfolio | phantom.moe</title>
-  <meta name="description" content="Software engineer on a 24/7 automated fulfillment platform. Production fixes, diagnostic tools, data pipelines and workflow automation.">
-  <meta content="Phantom Tools" property="og:title">
-  <meta content="Production software, diagnostic tools, data pipelines and automation." property="og:description">
+  <title>Software Engineer | phantom.moe</title>
+  <meta name="description" content="I build production software, monitoring systems and automation at KNAPP for an automated Walmart e-commerce fulfillment center.">
+  <meta content="Software Engineer" property="og:title">
+  <meta content="I build production software, monitoring systems and automation at KNAPP for an automated Walmart e-commerce fulfillment center." property="og:description">
   <meta content="https://phantom.moe/" property="og:url">
-  <meta content="https://phantom.moe/assets/task-dashboard-preview.png" property="og:image">
+  <meta content="https://phantom.moe/assets/fulfillment.png" property="og:image">
   <link rel="canonical" href="https://phantom.moe/">
-  <link rel="stylesheet" href="./portfolio.css?v=20261029b">
+  <link rel="stylesheet" href="./portfolio.css?v=20261214c">
   <link rel="icon" href="./assets/elysigicon.png" type="image/png">
+  <link rel="preload" href="./assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script defer src="./portfolio.js?v=20261214c"></script>
 </head>
 <body>
-
-<header class="bar">
-  <a class="home" href="./index.html">Noel Lee</a>
-  <nav>
+<a class="skip" href="#main">Skip to content</a><header class="bar">
+  <a class="home" href="./index.html"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M1 27 13 6h8L9 27zm12 0L25 6h8L21 27z" fill="#171b1d"/><path d="M25 27l5-9 5 9z" fill="#f45116"/></svg>Noel Lee</a>
+  <button type="button" class="menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation" aria-label="Primary">
     <a href="#work">Work</a>
     <a href="#projects">Projects</a>
     <a href="./work.html">About</a>
-    <a href="https://github.com/Glendios" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://www.linkedin.com/in/noelee/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/Glendios" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+    <a href="https://www.linkedin.com/in/noelee/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
   </nav>
 </header>
 
-<main>
-  <section class="open">
-    <div>
-      <h1>Software engineer on the platform behind a <em>24/7</em> Walmart fulfillment center.</h1>
-      <p class="who">Around that C++ and Oracle platform, I build the Python and SQL tools the site team uses to find out why an order or a machine stopped. Before KNAPP, I automated a dental lab's case intake. I studied computer science at UC Davis.</p>
-    </div>
-
-    <div class="term" aria-label="Order investigation replay">
-      <div class="head"><span>order-trace</span><span>sample data</span></div>
-      <pre id="replay"></pre>
-    </div>
-  </section>
-
-  <section class="sec" id="results">
-    <h2><span class="n">01</span>Time saved</h2>
-    <table class="ledger">
-      <tr><td class="from">15–20 min</td><td class="to">1–2 min</td><td>Diagnosing a stuck order on a fulfillment platform that handles millions of orders a month</td><td class="where">KNAPP</td></tr>
-      <tr><td class="from">3 h</td><td class="to">5 min</td><td>Recurring dental-lab data entry, with a person still checking every record</td><td class="where">Foothill</td></tr>
-    </table>
-  </section>
-
-  <section class="sec" id="work">
-    <h2><span class="n">02</span>Work</h2>
-
-    <div class="job">
-      <div class="when"><b>2026 – now</b>Stockton, CA</div>
-      <div>
-        <h3>Software Engineer, KNAPP</h3>
-        <p class="org">Warehouse-control platform for a Walmart automated fulfillment center</p>
-        <a class="more" href="./work.html#knapp">More about KNAPP →</a>
-      </div>
-    </div>
-
-    <div class="job">
-      <div class="when"><b>2022 – 2026</b>Cupertino, CA</div>
-      <div>
-        <h3>Technical Analyst, Foothill Dental Ceramics</h3>
-        <p class="org">Dental lab handling hundreds of cases a month</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="projects">
-    <h2><span class="n">03</span>Projects</h2>
-
-    <article class="proj">
-      <div>
-        <h3>Stuck Orders at a Fulfillment Center</h3>
-        <p class="stack">KNAPP: Python, Oracle SQL, Bash</p>
-        <p>About a dozen multi-part orders a day sat unfinished, holding inventory other orders needed. Diagnosing one by hand took 15–20 minutes across several logs and database tables.</p>
-        <p>I wrote an order-investigation tool that shows those logs and tables together. With it, every stuck order pointed to the same host-integration defect in how multi-part orders were completed. I filed it with the trace and SQL evidence and worked with the core developers on the fix.</p>
-        <a class="more" href="./work.html#knapp">More about KNAPP →</a>
-      </div>
-      <div class="case">
-        <div><b>Symptom</b>Multi-part orders stuck, inventory held</div>
-        <div><b>Diagnosis</b>1–2 min per order with the tool</div>
-        <div><b>Fix</b>Released through change control, then checked on live orders</div>
-      </div>
+<main id="main">
+<section class="hero">
+  <div class="intro">
+    <h1>Software<br>Engineer<span>.</span></h1>
+    <p>I build production software at <strong>KNAPP</strong> for an automated <strong>Walmart</strong> fulfillment center that processes millions of orders a month.</p>
+    <div class="actions"><a class="primary" href="#work">View work <span aria-hidden="true">↓</span></a>
+    <a class="textlink" href="./work.html">About me <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <figure>
+    <div class="plot"><svg id="loop" viewBox="-298 -248 596 514" role="img" aria-label="Isometric illustration of parcels moving through a scanner on a roller conveyor" stroke-linejoin="round"></svg></div>
+    <figcaption><span>Fig. 01 &nbsp; / &nbsp; Fulfillment loop</span><button id="motion" type="button" hidden aria-label="Pause conveyor"><i></i></button></figcaption>
+  </figure>
+</section>
+<section id="work" class="chapter">
+  <h2>Experience</h2>
+  <div class="jobs">
+    <article>
+      <div class="role"><h3>KNAPP</h3><span>2026 — Present</span></div>
+      <p class="jobtitle">Software Engineer</p>
+      <p>I built a real-time operations viewer that every team at the fulfillment center uses, including Walmart management. It gives teams a shared view of station activity and equipment status.</p>
+      <p>My entire team uses the diagnostic tool I built to trace order failures across application logs and Oracle records. It cut investigation time from 15–20 minutes to 1–2.</p>
+      <p>I run production releases and lead critical incident calls with Walmart executives, directing the technical response through recovery.</p>
+      <a class="textlink" href="./work.html#knapp">Inside the platform <span aria-hidden="true">↗</span></a>
     </article>
-
-    <article class="proj">
-      <div>
-        <h3>Dental Lab Case Intake</h3>
-        <p class="stack">Python, OCR, SQLite, Playwright</p>
-        <p>Staff typed every work order into the lab's Access system by hand. The program reads each scanned slip, compares the fields with the lab's records and holds anything doubtful for a person to approve.</p>
-        <p>Cases from dental portals go into the same queue. When a portal emails a notification, a Playwright script signs in and downloads the case.</p>
-        <a class="more" href="./dental-lab-automation.html">Project page →</a>
-      </div>
-      <div class="frame">
-        <div class="label"><span>slip → record</span><span>made-up case</span></div>
-        <div class="intake">
-          <div class="slip">
-            <div><span class="k">Doctor</span>Dr. Halvorsen</div>
-            <div><span class="k">Patient</span>J. Moreno</div>
-            <div><span class="k">Tooth</span>#14 crown</div>
-            <div><span class="k">Shade</span>A2</div>
-            <div><span class="k">Material</span>Zirconia</div>
-            <div><span class="k">Due</span>11/14</div>
-          </div>
-          <div class="fields">
-            <div><span>doctor</span><span class="okv">matched</span></div>
-            <div><span>patient</span><span>J. Moreno</span></div>
-            <div><span>tooth</span><span>14</span></div>
-            <div><span>shade</span><span>A2</span></div>
-            <div><span>material</span><span>zirconia</span></div>
-            <div><span>due</span><span>2026-11-14</span></div>
-            <div><span>duplicate</span><span class="flag">same patient, 3 days ago</span></div>
-            <div class="act"><span>waiting for review</span><span></span></div>
-          </div>
-        </div>
-      </div>
+    <article>
+      <div class="role"><h3>Foothill Dental Ceramics</h3><span>2022 — 2026</span></div>
+      <p class="jobtitle">Technical Analyst · Software Automation</p>
+      <p>As the lab’s sole developer, I built a Python system that brings scanned work orders and digital submissions into one review queue. It reduced a recurring three-hour data entry task to five minutes.</p>
+      <a class="textlink" href="./dental-lab-automation.html">Explore case intake <span aria-hidden="true">↗</span></a>
     </article>
+  </div>
+</section>
+<section id="projects" class="chapter">
+  <h2>Selected<br> projects</h2>
+  <div class="list">
 
-    <article class="proj">
-      <div>
-        <h3>Multi-Source Data Ingestion Pipeline</h3>
-        <p class="stack">Python, REST APIs, Playwright, pytest</p>
-        <p>Collects job postings from 32 source types into one store. A posting found on LinkedIn, an aggregator and the company's own board is one record, keyed by the system that hosts it.</p>
-        <p>Every hour it checks 2,000+ company boards through their public APIs, which takes about 70 seconds. There are 700+ tests.</p>
-        <a class="more" href="./data-ingestion-pipeline.html">Project page →</a>
-      </div>
-      <div class="frame">
-        <div class="label"><span>one run</span><span>record counts</span></div>
-        <div class="flow">
-          <div class="col">
-            <span class="src">Greenhouse API</span>
-            <span class="src">Lever API</span>
-            <span class="src">Ashby API</span>
-            <span class="src">Workday</span>
-            <span class="src">LinkedIn, Indeed</span>
-            <span class="src">State and city boards</span>
-            <span class="src">+ 26 more</span>
-          </div>
-          <span class="arrow">→</span>
-          <div class="stage"><b>43K+</b>records, one schema</div>
-          <span class="arrow">→</span>
-          <div class="stage"><b>1</b>record per real posting, ranked</div>
-        </div>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div>
-        <h3>Agent Memory MCP Server</h3>
-        <p class="stack">Python standard library, MCP, SQLite FTS5</p>
-        <p>Two coding agents on one machine can't see each other's history, and neither remembers much between sessions. This server indexes the conversation logs of both (Claude Code and Codex) and lets either search them: 128K+ messages, about 2 ms a search.</p>
-        <p>It uses SQLite FTS5 because what I look up is usually an exact string, like an error message or a file name.</p>
-        <a class="more" href="./agent-memory-mcp.html">Project page →</a>
-      </div>
-      <div class="frame">
-        <div class="label"><span>Live search demo</span><span>sample messages</span></div>
-        <div class="search">
-          <input id="q" type="search" value="lock" placeholder="Try: lock, OCR, picker" aria-label="Search sample messages">
-          <div class="meta" id="meta"></div>
-          <ul class="hits" id="hits"></ul>
-        </div>
-      </div>
-    </article>
-  </section>
-
-  <section class="sec">
-    <h2><span class="n">04</span>Other projects</h2>
-    <div class="other">
-      <div>
-        <h3><a href="https://foothilldc.com/" target="_blank" rel="noopener">Foothill Dental Ceramics website</a></h3>
-        <p>Rebuilt the lab's public site as a custom static site with an English and Korean content editor for the owner, a Cloudflare Workers backend, and Playwright and axe accessibility tests.</p>
-      </div>
-      <div>
-        <h3><a href="./wynncraft-market/">Wynncraft Market Explorer</a></h3>
-        <p>Item and market data explorer for the MMO Wynncraft, part of a build optimizer I maintain that ranks gear by damage and survivability.</p>
-      </div>
-      <div>
-        <h3><a href="https://tasks.phantom.moe/" target="_blank" rel="noopener">Cross-Device Task Dashboard</a></h3>
-        <p>React and TypeScript task app with Google sign-in and Supabase sync between devices on the same account.</p>
-      </div>
-    </div>
-  </section>
+    <a class="project" href="./agent-memory-mcp.html"><span class="num">01</span><div><h3>Shared memory for coding agents</h3><p>A local MCP server lets Claude Code and Codex search 128,000+ messages in about 2 ms.</p></div><span aria-hidden="true">↗</span></a>
+    <a class="project" href="./data-ingestion-pipeline.html"><span class="num">02</span><div><h3>Job data pipeline</h3><p>Python adapters reconcile 43,000+ records across 32 source types. An hourly run checks 2,000+ boards in about 70 seconds.</p></div><span aria-hidden="true">↗</span></a>
+    <a class="project" href="./dental-lab-automation.html"><span class="num">03</span><div><h3>Dental lab automation</h3><p>OCR, portal automation and duplicate detection for hundreds of cases a month.</p></div><span aria-hidden="true">↗</span></a>
+    <a class="project" href="https://foothilldc.com/"><span class="num">04</span><div><h3>Foothill Dental Ceramics</h3><p>A bilingual website with a custom editing tool for the owner, built on Cloudflare Workers.</p></div><span aria-hidden="true">↗</span></a>
+    <a class="project" href="https://tasks.phantom.moe/"><span class="num">05</span><div><h3>Cross-device task dashboard</h3><p>A React and TypeScript app that syncs tasks across devices with Supabase.</p></div><span aria-hidden="true">↗</span></a>
+    <a class="project" href="./wynncraft-market/"><span class="num">06</span><div><h3>Wynncraft Market Explorer</h3><p>Market data and item comparisons for a game build optimizer I maintain.</p></div><span aria-hidden="true">↗</span></a>
+    </div></section>
 </main>
-
 <footer>
   <span>English, Korean, Japanese</span>
-  <nav>
+  <nav aria-label="Footer">
     <a href="./privacy.html">Privacy</a>
     <a href="./terms.html">Terms</a>
     <a href="https://github.com/Glendios" target="_blank" rel="noopener">GitHub</a>
   </nav>
 </footer>
-
-<script>
-// Order-investigation replay (made-up order).
-(() => {
-  const lines = [
-    ['p', '$ order-trace 4418-2207'],
-    ['d', 'order header ................ ok'],
-    ['', 'lines 4   picked 3   open 1'],
-    ['w', 'line 4   waiting, inventory held since 06:12'],
-    ['', 'host messages   3 sent   1 rejected'],
-    ['w', '  rejected: order complete (part 2 of 2)'],
-    ['', 'cause    multi-part completion defect (known pattern)'],
-    ['g', 'next     defect filed with trace + SQL evidence; hold released'],
-    ['d', 'done in 1.4 s'],
-  ];
-  const out = document.getElementById('replay');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const render = (n) => {
-    out.innerHTML = lines.slice(0, n).map(([c, t]) => `<span class="${c}">${t}</span>`).join('\n');
-  };
-  if (reduce) { render(lines.length); return; }
-  let i = 0;
-  const step = () => { render(++i); if (i < lines.length) setTimeout(step, i === 1 ? 700 : 420); };
-  setTimeout(step, 300);
-})();
-
-// Sample chat-history search (the real index is SQLite FTS5 over 128K+ messages).
-(() => {
-  const docs = [
-    ['codex', 'job-scanner', 'Two runs wrote the queue at once. Added an OS file lock; a second run now exits 75 instead of overlapping.'],
-    ['claude', 'job-scanner', 'Lever location picker kept the resume-parsed city. Re-pick it until the hidden field has an id.'],
-    ['claude', 'agent-memory', 'Indexer reads only complete lines past the saved offset, so a session file being written is safe to index.'],
-    ['codex', 'agent-memory', 'FTS5 query for "lock" over 128K rows: about 2 ms warm.'],
-    ['claude', 'dental-intake', 'Wait until the scanner finishes writing the PDF before OCR: the file size has to stop changing.'],
-    ['claude', 'dental-intake', 'Duplicate warning when the same patient comes in again with an open case.'],
-    ['claude', 'agent-memory', 'Very long lines are capped so one oversized log cannot stall the indexer.'],
-    ['codex', 'job-scanner', 'Closed postings are recorded so they stop coming back on the next run.'],
-  ];
-  const q = document.getElementById('q'), hits = document.getElementById('hits'), meta = document.getElementById('meta');
-  const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-  const run = () => {
-    const term = q.value.trim().toLowerCase();
-    const t0 = performance.now();
-    const found = term ? docs.filter((d) => d[2].toLowerCase().includes(term)) : [];
-    const ms = (performance.now() - t0).toFixed(2);
-    meta.textContent = term ? `${found.length} of ${docs.length} · ${ms} ms` : '';
-    const re = term ? new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi') : null;
-    hits.innerHTML = found.map(([src, proj, text]) =>
-      `<li><div class="src">${src} / ${proj}</div>${esc(text).replace(re, (m) => `<mark>${m}</mark>`)}</li>`).join('');
-  };
-  q.addEventListener('input', run);
-  run();
-})();
-</script>
+<script src="./loop.js?v=20261214c"></script>
 </body>
 </html>

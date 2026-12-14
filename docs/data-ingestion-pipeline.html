@@ -3,32 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Multi-Source Data Ingestion Pipeline | phantom.moe</title>
-  <meta name="description" content="A Python pipeline that collects job postings from 32 source types into one store with stable-ID deduplication and 700+ tests.">
-  <meta content="Multi-Source Data Ingestion Pipeline" property="og:title">
-  <meta content="43K+ records from 32 source types, deduplicated by the system that hosts each posting." property="og:description">
+  <title>Job data pipeline | phantom.moe</title>
+  <meta name="description" content="How I reconcile job postings across 32 source types.">
+  <meta content="Job data pipeline" property="og:title">
+  <meta content="How I reconcile job postings across 32 source types." property="og:description">
   <meta content="https://phantom.moe/data-ingestion-pipeline.html" property="og:url">
-  <meta content="https://phantom.moe/assets/task-dashboard-preview.png" property="og:image">
+  <meta content="https://phantom.moe/assets/fulfillment.png" property="og:image">
   <link rel="canonical" href="https://phantom.moe/data-ingestion-pipeline.html">
-  <link rel="stylesheet" href="./portfolio.css?v=20261029b">
+  <link rel="stylesheet" href="./portfolio.css?v=20261214c">
   <link rel="icon" href="./assets/elysigicon.png" type="image/png">
+  <link rel="preload" href="./assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script defer src="./portfolio.js?v=20261214c"></script>
 </head>
 <body>
-
-<header class="bar">
-  <a class="home" href="./index.html">Noel Lee</a>
-  <nav>
+<a class="skip" href="#main">Skip to content</a><header class="bar">
+  <a class="home" href="./index.html"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M1 27 13 6h8L9 27zm12 0L25 6h8L21 27z" fill="#171b1d"/><path d="M25 27l5-9 5 9z" fill="#f45116"/></svg>Noel Lee</a>
+  <button type="button" class="menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation" aria-label="Primary">
     <a href="./index.html#work">Work</a>
     <a href="./index.html#projects">Projects</a>
     <a href="./work.html">About</a>
-    <a href="https://github.com/Glendios" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://www.linkedin.com/in/noelee/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/Glendios" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+    <a href="https://www.linkedin.com/in/noelee/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
   </nav>
 </header>
 
-<main>
-  <article class="page">
-    <h1>Multi-Source Data Ingestion Pipeline</h1>
+<main id="main">
+<article class="page">
+    <a class="back" href="./index.html#projects">← Selected projects</a><h1>Job data pipeline<span>.</span></h1>
     <p class="stack">Python, REST APIs, Playwright, pytest</p>
 
     <p class="lede">I built this for my own job search. The same posting shows up on company sites, applicant-tracking systems, aggregators and government boards, each with different fields. The pipeline collects them from 32 source types into one store of 43K+ records and keeps one record per real posting.</p>
@@ -49,10 +50,9 @@
     <p>There are 700+ pytest tests, mostly for the adapters, deduplication and the error paths.</p>
   </article>
 </main>
-
 <footer>
   <span>English, Korean, Japanese</span>
-  <nav>
+  <nav aria-label="Footer">
     <a href="./privacy.html">Privacy</a>
     <a href="./terms.html">Terms</a>
     <a href="https://github.com/Glendios" target="_blank" rel="noopener">GitHub</a>

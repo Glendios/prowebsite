@@ -3,32 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dental Lab Case Intake | phantom.moe</title>
-  <meta name="description" content="Python intake for a dental lab: scanned work orders and portal cases become reviewed records in a Microsoft Access lab system.">
-  <meta content="Dental Lab Case Intake" property="og:title">
-  <meta content="About 3 hours of data entry down to about 5 minutes, with staff review before anything is saved." property="og:description">
+  <title>Dental lab automation | phantom.moe</title>
+  <meta name="description" content="A Python intake system that reduced a three-hour workflow to five minutes.">
+  <meta content="Dental lab automation" property="og:title">
+  <meta content="A Python intake system that reduced a three-hour workflow to five minutes." property="og:description">
   <meta content="https://phantom.moe/dental-lab-automation.html" property="og:url">
-  <meta content="https://phantom.moe/assets/task-dashboard-preview.png" property="og:image">
+  <meta content="https://phantom.moe/assets/fulfillment.png" property="og:image">
   <link rel="canonical" href="https://phantom.moe/dental-lab-automation.html">
-  <link rel="stylesheet" href="./portfolio.css?v=20261029b">
+  <link rel="stylesheet" href="./portfolio.css?v=20261214c">
   <link rel="icon" href="./assets/elysigicon.png" type="image/png">
+  <link rel="preload" href="./assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script defer src="./portfolio.js?v=20261214c"></script>
 </head>
 <body>
-
-<header class="bar">
-  <a class="home" href="./index.html">Noel Lee</a>
-  <nav>
+<a class="skip" href="#main">Skip to content</a><header class="bar">
+  <a class="home" href="./index.html"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M1 27 13 6h8L9 27zm12 0L25 6h8L21 27z" fill="#171b1d"/><path d="M25 27l5-9 5 9z" fill="#f45116"/></svg>Noel Lee</a>
+  <button type="button" class="menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation" aria-label="Primary">
     <a href="./index.html#work">Work</a>
     <a href="./index.html#projects">Projects</a>
     <a href="./work.html">About</a>
-    <a href="https://github.com/Glendios" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://www.linkedin.com/in/noelee/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/Glendios" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+    <a href="https://www.linkedin.com/in/noelee/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
   </nav>
 </header>
 
-<main>
-  <article class="page">
-    <h1>Dental Lab Case Intake</h1>
+<main id="main">
+<article class="page">
+    <a class="back" href="./index.html#projects">← Selected projects</a><h1>Dental lab automation<span>.</span></h1>
     <p class="stack">Python, OCR, Azure Document Intelligence, Playwright, SQLite, PySide6, Microsoft Access</p>
 
     <p class="lede">Foothill Dental Ceramics handles hundreds of active cases a month. Staff used to type every one into a Microsoft Access lab manager by hand, from paper work orders and from external dental portals. I wrote the Python program that does that entry now. A recurring entry job that took about 3 hours takes about 5 minutes.</p>
@@ -48,10 +49,9 @@
     <p>The same program digitized thousands of old case records covering about 10 years, so past cases can be looked up when a doctor asks what was ordered.</p>
   </article>
 </main>
-
 <footer>
   <span>English, Korean, Japanese</span>
-  <nav>
+  <nav aria-label="Footer">
     <a href="./privacy.html">Privacy</a>
     <a href="./terms.html">Terms</a>
     <a href="https://github.com/Glendios" target="_blank" rel="noopener">GitHub</a>

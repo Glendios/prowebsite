@@ -3,32 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agent Memory MCP Server | phantom.moe</title>
-  <meta name="description" content="A Python MCP server that gives Claude Code and Codex shared memory and full-text search over 128K+ messages of chat history.">
-  <meta content="Agent Memory MCP Server" property="og:title">
-  <meta content="Shared memory and chat-history search for Claude Code and Codex." property="og:description">
+  <title>Shared memory for coding agents | phantom.moe</title>
+  <meta name="description" content="A local MCP server for searching 128,000+ messages across Claude Code and Codex.">
+  <meta content="Shared memory for coding agents" property="og:title">
+  <meta content="A local MCP server for searching 128,000+ messages across Claude Code and Codex." property="og:description">
   <meta content="https://phantom.moe/agent-memory-mcp.html" property="og:url">
-  <meta content="https://phantom.moe/assets/task-dashboard-preview.png" property="og:image">
+  <meta content="https://phantom.moe/assets/fulfillment.png" property="og:image">
   <link rel="canonical" href="https://phantom.moe/agent-memory-mcp.html">
-  <link rel="stylesheet" href="./portfolio.css?v=20261029b">
+  <link rel="stylesheet" href="./portfolio.css?v=20261214c">
   <link rel="icon" href="./assets/elysigicon.png" type="image/png">
+  <link rel="preload" href="./assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script defer src="./portfolio.js?v=20261214c"></script>
 </head>
 <body>
-
-<header class="bar">
-  <a class="home" href="./index.html">Noel Lee</a>
-  <nav>
+<a class="skip" href="#main">Skip to content</a><header class="bar">
+  <a class="home" href="./index.html"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M1 27 13 6h8L9 27zm12 0L25 6h8L21 27z" fill="#171b1d"/><path d="M25 27l5-9 5 9z" fill="#f45116"/></svg>Noel Lee</a>
+  <button type="button" class="menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation" aria-label="Primary">
     <a href="./index.html#work">Work</a>
     <a href="./index.html#projects">Projects</a>
     <a href="./work.html">About</a>
-    <a href="https://github.com/Glendios" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://www.linkedin.com/in/noelee/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/Glendios" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+    <a href="https://www.linkedin.com/in/noelee/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
   </nav>
 </header>
 
-<main>
-  <article class="page">
-    <h1>Agent Memory MCP Server</h1>
+<main id="main">
+<article class="page">
+    <a class="back" href="./index.html#projects">← Selected projects</a><h1>Shared memory for coding agents<span>.</span></h1>
     <p class="stack">Python standard library, Model Context Protocol, SQLite FTS5</p>
 
     <p class="lede">I use Claude Code and Codex side by side every day. Their sessions are separate, so one can't look up what the other decided yesterday, and neither keeps much between sessions. This server indexes both tools' conversation logs and serves them to both through MCP. The index holds 128K+ messages, and a search takes about 2 ms.</p>
@@ -43,17 +44,41 @@
 
     <h2>My part</h2>
     <p>I designed the schema, the indexer and the MCP tool interfaces, and wrote the test plan. Claude Code and Codex wrote much of the code; I reviewed and tested every change.</p>
-  </article>
+  <h2>Search the sample index</h2><p>Try a term from eight example messages. This demo runs entirely in the browser.</p><div class="search"><input id="q" type="search" value="lock" placeholder="Try lock, OCR or picker" aria-label="Search sample messages"><div id="meta" role="status"></div><ul id="hits"></ul></div></article>
 </main>
-
 <footer>
   <span>English, Korean, Japanese</span>
-  <nav>
+  <nav aria-label="Footer">
     <a href="./privacy.html">Privacy</a>
     <a href="./terms.html">Terms</a>
     <a href="https://github.com/Glendios" target="_blank" rel="noopener">GitHub</a>
   </nav>
 </footer>
-
+<script>
+(() => {
+  const docs = [
+    ['codex', 'job-scanner', 'Two runs wrote the queue at once. Added an OS file lock; a second run now exits 75 instead of overlapping.'],
+    ['claude', 'job-scanner', 'Lever location picker kept the resume-parsed city. Re-pick it until the hidden field has an id.'],
+    ['claude', 'agent-memory', 'Indexer reads only complete lines past the saved offset, so a session file being written is safe to index.'],
+    ['codex', 'agent-memory', 'FTS5 query for "lock" over 128K rows: about 2 ms warm.'],
+    ['claude', 'dental-intake', 'Wait until the scanner finishes writing the PDF before OCR: the file size has to stop changing.'],
+    ['claude', 'dental-intake', 'Duplicate warning when the same patient comes in again with an open case.'],
+    ['claude', 'agent-memory', 'Very long lines are capped so one oversized log cannot stall the indexer.'],
+    ['codex', 'job-scanner', 'Closed postings are recorded so they stop coming back on the next run.'],
+  ];
+  const q = document.getElementById('q'), hits = document.getElementById('hits'), meta = document.getElementById('meta');
+  const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const run = () => {
+    const term = q.value.trim().toLowerCase();
+    const found = term ? docs.filter((d) => d[2].toLowerCase().includes(term)) : [];
+    meta.textContent = term ? `${found.length} of ${docs.length} matches` : '';
+    const re = term ? new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi') : null;
+    hits.innerHTML = found.map(([src, proj, text]) =>
+      `<li><div class="src">${src} / ${proj}</div>${esc(text).replace(re, (m) => `<mark>${m}</mark>`)}</li>`).join('');
+  };
+  q.addEventListener('input', run);
+  run();
+})();
+</script>
 </body>
 </html>
